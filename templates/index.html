@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="EcoSort AI waste classification prototype">
+
+    <title>EcoSort AI | Waste Classification</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/script.js') }}">
+    </script>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-content">
+
+        <a class="brand" href="/">
+            <span class="brand-icon">E</span>
+            <div>
+                <strong>EcoSort AI</strong>
+                <small>Intelligent waste classification</small>
+            </div>
+        </a>
+
+        <div class="system-status" id="systemStatus">
+            <span class="status-dot"></span>
+            <span id="statusText">Checking model...</span>
+        </div>
+
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <span class="eyebrow">
+            AI FOR A CLEANER TOMORROW
+        </span>
+
+        <h1>Smarter sorting.<br>Greener living.</h1>
+
+        <p>
+            Identify everyday waste materials using
+            a trained deep learning model.
+            Upload an image to explore its predicted
+            category and confidence.
+        </p>
+
+        <div class="hero-tags">
+            <span>ResNet-18</span>
+            <span>6 waste categories</span>
+            <span>Local CPU inference</span>
+        </div>
+
+    </section>
+
+    <section class="workspace">
+
+        <article class="panel">
+
+            <div class="panel-heading">
+                <span class="step-number">01</span>
+                <div>
+                    <h2>Upload an image</h2>
+                    <p>Select a photograph of a waste item.</p>
+                </div>
+            </div>
+
+            <form id="uploadForm">
+
+                <input type="file"
+                       id="imageInput"
+                       name="image"
+                       accept="image/jpeg,image/png,image/webp"
+                       hidden>
+
+                <div class="drop-zone"
+                     id="dropZone"
+                     role="button"
+                     tabindex="0"
+                     aria-label="Select a waste image">
+
+                    <div id="uploadPlaceholder">
+                        <div class="upload-icon">↑</div>
+                        <h3>Drag and drop your image</h3>
+                        <p>or click to browse files</p>
+                        <small>JPEG, PNG, WebP · Max 10 MB</small>
+                    </div>
+
+                    <img id="imagePreview"
+                         alt="Selected waste image"
+                         hidden>
+
+                </div>
+
+                <div class="file-info"
+                     id="fileInfo"
+                     hidden>
+                    <span id="fileName"></span>
+
+                    <button type="button"
+                            id="removeButton"
+                            class="text-button">
+                        Remove
+                    </button>
+                </div>
+
+                <div class="error-message"
+                     id="errorMessage"
+                     role="alert"
+                     hidden>
+                </div>
+
+                <button type="submit"
+                        class="primary-button"
+                        id="predictButton"
+                        disabled>
+                    Analyze waste
+                </button>
+
+            </form>
+
+            <p class="privacy-note">
+                Images are processed locally and are not
+                permanently stored by this application.
+            </p>
+
+        </article>
+
+        <article class="panel">
+
+            <div class="panel-heading">
+                <span class="step-number">02</span>
+                <div>
+                    <h2>Classification result</h2>
+                    <p>Explore the model's prediction.</p>
+                </div>
+            </div>
+
+            <div id="emptyResult" class="empty-result">
+                <div class="empty-icon">◎</div>
+                <h3>Awaiting your image</h3>
+                <p>
+                    Upload an image and select Analyze waste
+                    to view the prediction.
+                </p>
+            </div>
+
+            <div id="loadingResult"
+                 class="loading-result"
+                 role="status"
+                 hidden>
+
+                <div class="spinner"></div>
+                <h3>Analyzing image...</h3>
+                <p>Running the trained model on CPU.</p>
+
+            </div>
+
+            <div id="predictionResult"
+                 aria-live="polite"
+                 hidden>
+
+                <div class="prediction-summary">
+
+                    <span class="result-label">
+                        PREDICTED CATEGORY
+                    </span>
+
+                    <h2 id="predictedClass"></h2>
+
+                    <div class="confidence-value"
+                         id="confidenceValue">
+                    </div>
+
+                    <span class="muted">
+                        Model confidence
+                    </span>
+
+                    <div class="confidence-track">
+                        <div id="confidenceFill"></div>
+                    </div>
+
+                    <p id="confidenceStatus"
+                       class="confidence-status">
+                    </p>
+
+                </div>
+
+                <div class="probability-section">
+
+                    <h3>Class probabilities</h3>
+
+                    <div id="probabilityList"></div>
+
+                </div>
+
+                <div class="performance-grid">
+
+                    <div>
+                        <small>Model inference</small>
+                        <strong id="inferenceTime"></strong>
+                    </div>
+
+                    <div>
+                        <small>Image processing + inference</small>
+                        <strong id="processingTime"></strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </section>
+
+    <section class="section-block">
+
+        <div class="section-heading">
+            <span class="eyebrow">MODEL CAPABILITIES</span>
+            <h2>Six waste categories</h2>
+            <p>
+                The classifier predicts one of the
+                following TrashNet categories.
+            </p>
+        </div>
+
+        <div class="category-grid">
+
+            <div class="category-card">
+                <span class="category-symbol">▧</span>
+                <h3>Cardboard</h3>
+                <p>Boxes and cardboard packaging</p>
+            </div>
+
+            <div class="category-card">
+                <span class="category-symbol">◇</span>
+                <h3>Glass</h3>
+                <p>Glass bottles and containers</p>
+            </div>
+
+            <div class="category-card">
+                <span class="category-symbol">⬡</span>
+                <h3>Metal</h3>
+                <p>Cans and metallic objects</p>
+            </div>
+
+            <div class="category-card">
+                <span class="category-symbol">▤</span>
+                <h3>Paper</h3>
+                <p>Paper sheets and products</p>
+            </div>
+
+            <div class="category-card">
+                <span class="category-symbol">♧</span>
+                <h3>Plastic</h3>
+                <p>Plastic bottles and packaging</p>
+            </div>
+
+            <div class="category-card">
+                <span class="category-symbol">▦</span>
+                <h3>Trash</h3>
+                <p>The dataset's general trash category</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="about-panel">
+
+        <span class="eyebrow">RESPONSIBLE AI</span>
+
+        <h2>Understanding the limitations</h2>
+
+        <p>
+            EcoSort AI is an academic image classification
+            prototype trained on the TrashNet dataset.
+            It is intended primarily for photographs
+            containing a single waste item.
+        </p>
+
+        <p>
+            Cluttered backgrounds, mixed materials,
+            unfamiliar objects and poor lighting may
+            reduce prediction reliability.
+            A confidence score is not a guarantee
+            that a prediction is correct.
+        </p>
+
+        <p>
+            Predictions below 70% confidence are flagged
+            for manual review. Even high-confidence
+            predictions may be incorrect. Always follow
+            local waste disposal and recycling guidelines.
+        </p>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <div>
+            <strong>EcoSort AI</strong>
+            <p>AI-Powered Smart Waste Segregation System</p>
+        </div>
+
+        <div>
+            <strong>Academic Project</strong>
+            <p>University of Roehampton · MSc Data Science</p>
+            <p>Applications of Deep Learning</p>
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

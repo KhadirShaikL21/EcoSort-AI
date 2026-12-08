@@ -1,0 +1,83 @@
+
+# ============================================================
+# ECOSORT AI - GIT IGNORE CONFIGURATION
+# ============================================================
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache and testing cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Original training backup and datasets
+Milestone02_Complete_Backup/
+milestone02_outputs/
+trashnet_data/
+dataset-resized/
+data/
+datasets/
+*.zip
+
+# Uploaded images and private testing inputs
+uploads/
+local_test_images/
+
+# Local development context
+testing_context.txt
+
+# Local evidence pending publication review
+milestone03_evidence/
+
+# Notebook temporary files
+.ipynb_checkpoints/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__MACOSX/
+._*
+
+# Environment variables and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Build and distribution files
+build/
+dist/
+*.egg-info/
+
+# Exclude other model checkpoints
+*.pt
+*.pth
+*.ckpt
+
+# Include selected deployment artifacts
+!artifacts/model.pt
+!artifacts/config.json
+
+
+# Repository inspection files
+repository_review.txt
+
+# Local reproducibility environments
+.venv-clean/
+clean_clone/
+
+# Local test reports
+pytest_results.xml

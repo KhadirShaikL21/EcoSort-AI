@@ -1,0 +1,38 @@
+{
+    "schema_version": 1,
+    "model_name": "EcoSort AI",
+    "architecture": "resnet18",
+    "checkpoint": "model.pt",
+    "source_checkpoint": "resnet_layer3_4.pt",
+    "checkpoint_sha256": "96d86f65385fbf6bca5f255fe03587b26dd04fdd026c298780849fe5fefad8c7",
+    "classes": [
+        "cardboard",
+        "glass",
+        "metal",
+        "paper",
+        "plastic",
+        "trash"
+    ],
+    "num_classes": 6,
+    "input_size": [
+        224,
+        224
+    ],
+    "color_mode": "RGB",
+    "interpolation": "bilinear",
+    "antialias": true,
+    "mean": [
+        0.485,
+        0.456,
+        0.406
+    ],
+    "std": [
+        0.229,
+        0.224,
+        0.225
+    ],
+    "threshold": 0.7,
+    "seed": 42,
+    "device": "cpu",
+    "pytorch_version": "2.7.1+cpu"
+}
